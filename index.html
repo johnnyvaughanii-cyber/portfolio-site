@@ -49,7 +49,7 @@
     <section class="hero" id="top">
       <h1 class="name">Johnny Vaughan II</h1>
       <p class="thesis">Is this control real, and can you prove it?</p>
-      <p class="lede">Technology risk, GRC, and IT audit. 6+ years across financial services, healthcare, and federal and DoD environments. CRISC and CTPRP certified. I'm building automation for the compliance work I used to do by hand.</p>
+      <p class="lede">Technology risk, GRC, and IT audit. 6+ years across financial services, healthcare, and federal and DoD environments. CRISC and CGE-AUD certified. I'm building automation for the compliance work I used to do by hand.</p>
       <ul class="contact">
         <li>Chesapeake, VA</li>
         <li><a href="mailto:vaughanjc2@outlook.com">vaughanjc2@outlook.com</a></li>
@@ -251,11 +251,43 @@ bash ../verify-evidence.sh evidence-bundle.tar.gz</code></pre>
           <li data-group="findings"><strong>Findings summary.</strong> Tallies a findings register by severity for an instant Critical, High, Medium, and Low breakdown.</li>
           <li data-group="findings"><strong>Findings register analyzer.</strong> Calculates finding age and groups by owner to show who's carrying the most and whose are oldest.</li>
           <li data-group="findings"><strong>Findings deduplicator.</strong> Normalizes finding descriptions and removes duplicates, which matters when registers are merged across sources or assessment cycles.</li>
-          <li data-group="risk"><strong>Vendor risk scorer.</strong> Applies a weighted rubric to questionnaire responses and assigns a risk tier for TPRM triage.</li>
+          <li data-group="risk"><strong>Vendor risk scorer.</strong> Applies a weighted rubric to questionnaire responses and assigns a risk tier for TPRM triage. It grew into its own project, below.</li>
           <li data-group="risk"><strong>Control crosswalk mapper.</strong> Maps NIST SP 800-53 controls to ISO 27001 and reports coverage and gaps, so overlapping framework obligations can be tested once.</li>
           <li data-group="risk"><strong>API evidence puller.</strong> Pulls records from a REST API, walking pagination until the source is exhausted, and writes only the in-scope fields to a timestamped CSV per pull. Authentication is the next build.</li>
         </ul>
       </article>
+
+      <article class="project project-wide">
+        <div class="project-head">
+          <h3>Vendor risk scorer</h3>
+          <a href="https://github.com/johnnyvaughanii-cyber/vendor-risk-scoring">Source on GitHub</a>
+        </div>
+        <p class="live" data-live="vendor-risk-scoring" hidden></p>
+        <p>A config-driven third-party risk scorer for a fictional consumer lender. The business owner's profile sets inherent risk, with floors for regulated data, privileged access, and critical processes. Vendors answer up to 33 original questions mapped to 15 SIG risk domains, and a residual risk matrix combines inherent risk with control strength. Every weight and threshold lives in config, not code, so a methodology change is a reviewable diff.</p>
+        <p>Each vendor gets a workpaper that traces every point to an answer and a rule, with the SHA-256 of every input file. A Yes without required evidence scores as a failed control, and a failed key control holds residual risk at High. One fictional KYC vendor scored Strong overall but withheld its SOC 2 report and admin MFA evidence, so it landed at High instead of Moderate. 25 pytest tests pin the rules down, including a reperformance test that proves the same inputs produce byte-identical workpapers.</p>
+      </article>
+
+      <div class="project-pair">
+        <article class="project">
+          <div class="project-head">
+            <h3>ITGC control testing</h3>
+            <a href="https://github.com/johnnyvaughanii-cyber/itgc-control-testing">Source on GitHub</a>
+          </div>
+          <p class="live" data-live="itgc-control-testing" hidden></p>
+          <p>A test workbook for 10 IT general controls across access, change, backup, patching, and logging. Each control has a test procedure, data requirements, a sample method, and a pass/fail rule mapped to NIST CSF 2.0, ISO 27001, and SOX ITGC. I automated 2 against an Ubuntu server in my lab: a Bash collector gathers Lynis output plus a second source for each control and hashes every file, and a Python evaluator verifies the hashes before applying the rules.</p>
+          <p>Patching passed. Audit logging failed, so it's logged as a finding with a documented exception, a root cause analysis, and corrective actions. Lynis reports 0 vulnerable packages both when it finds none and when it can't complete the check, so an unverified check returns INCONCLUSIVE instead of PASS.</p>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>Quarterly access review</h3>
+            <a href="https://github.com/johnnyvaughanii-cyber/quarterly-access-review">Source on GitHub</a>
+          </div>
+          <p class="live" data-live="quarterly-access-review" hidden></p>
+          <p>One command pulls user access from AWS IAM and a GitHub organization, compares each account to an HR roster and an approved admin list, and writes an exceptions report and a reviewer sign-off packet for each system. 3 rules catch terminated users who still have access, admin rights without approval, and accounts with no accountable owner.</p>
+          <p>The population comes straight from each system's API, and accounts match HR on email or GitHub login, never on name. In the lab run, 10 accounts across 2 systems held 4 planted exceptions. All 4 were found, and none of the 6 clean accounts was flagged.</p>
+        </article>
+      </div>
 
       <div class="project-pair">
         <article class="project">
@@ -315,7 +347,7 @@ bash ../verify-evidence.sh evidence-bundle.tar.gz</code></pre>
           <p>Developed cybersecurity, cloud, and system-support procedures for a public-safety telecommunications program, translating technical requirements into controlled documentation validated with application and system owners.</p>
         </details>
         <details class="role">
-          <summary><span class="role-title">IT Specialist / Security Controls Assessor</span> <span class="role-org">Paradigm</span></summary>
+          <summary><span class="role-title">IT Specialist / Security Controls Assessor</span> <span class="role-org">Paradym Technologies</span></summary>
           <p>NIST SP 800-53A and 800-171 security control assessments across Windows, network, application, and cloud environments. Policy review, personnel interviews, configuration examination, and control testing. Used Tenable Nessus and Wireshark to evaluate vulnerabilities and network safeguards, and wrote the Security Assessment Reports.</p>
         </details>
       </div>
@@ -327,7 +359,8 @@ bash ../verify-evidence.sh evidence-bundle.tar.gz</code></pre>
         <div>
           <h3>Certifications</h3>
           <p><strong>CRISC</strong>, Certified in Risk and Information Systems Control, ISACA</p>
-          <p><strong>CTPRP</strong>, Certified Third Party Risk Professional, Shared Assessments</p>
+          <p><strong>CGE-AUD</strong>, Certified GRC Engineer, Auditor Specialty, GRC Engineering Club</p>
+          <p><strong>CTPRP</strong>, Certified Third Party Risk Professional, Shared Assessments (2023 to 2026, expired)</p>
         </div>
         <div>
           <h3>Community</h3>
@@ -339,7 +372,7 @@ bash ../verify-evidence.sh evidence-bundle.tar.gz</code></pre>
         </div>
         <div>
           <h3>Tools</h3>
-          <p>Python, PowerShell, pandas, Terraform, Open Policy Agent, Conftest, Cosign, GitHub Actions, AWS, CloudFormation, Azure, Power BI, Excel, Git, SQL-adjacent data work, RSA Archer, Diligent, eMASS, Xacta, ServiceNow, Jira, Tenable Nessus, Wireshark, Proofpoint</p>
+          <p>Python, PowerShell, pandas, pytest, Terraform, Open Policy Agent, Conftest, Cosign, GitHub Actions, AWS, CloudFormation, Azure, Power BI, Excel, Git, SQL-adjacent data work, RSA Archer, OneTrust, Diligent, Gathid, eMASS, Xacta, ServiceNow, Jira, Tenable Nessus, Wireshark, Proofpoint</p>
         </div>
       </div>
     </section>

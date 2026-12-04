@@ -191,7 +191,7 @@
 
   /* ---------- Live GitHub activity ---------- */
   var GH_USER = 'johnnyvaughanii-cyber';
-  var GH_REPOS = ['grc-pipeline', 'it-audit-toolkit', 'GRC-Automation', 'uar-agent', 'portfolio-site'];
+  var GH_REPOS = ['grc-pipeline', 'it-audit-toolkit', 'GRC-Automation', 'vendor-risk-scoring', 'itgc-control-testing', 'quarterly-access-review', 'uar-agent', 'portfolio-site'];
   var CACHE_KEY = 'jv-gh-commits-v2';
   var CACHE_MS = 30 * 60 * 1000;
 
